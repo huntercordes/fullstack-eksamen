@@ -10,6 +10,6 @@ app.use(express.json());
 
 app.use("/countries", countryRouter);
 
-app.listen(PORT, () => {
-  console.log(`Server kører på http://localhost:${PORT}`);
+app.listen(port, () => {
+  console.log(`Server kører på http://localhost:${port}`);
 });
