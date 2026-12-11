@@ -1,10 +1,141 @@
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+@import "tailwindcss";
+
+/* ==========================================================
+   Palette — Tailwind turns these into classes,
+   e.g. bg-green-200, text-brown-800, border-inkblack-200
+   ========================================================== */
+@theme {
+  /* Ink black */
+  --color-inkblack-950: #02111b;
+  --color-inkblack-900: #1b2932;
+  --color-inkblack-800: #354149;
+  --color-inkblack-700: #4e585f;
+  --color-inkblack-600: #6c757b;
+  --color-inkblack-500: #888f94;
+  --color-inkblack-400: #a4a9ad;
+  --color-inkblack-300: #b8bcbf;
+  --color-inkblack-200: #d7d9db;
+  --color-inkblack-100: #ebeced;
+  --color-inkblack-50: #f5f5f6;
+
+  /* Green */
+  --color-green-950: #06210f;
+  --color-green-900: #122d1b;
+  --color-green-800: #213d2b;
+  --color-green-700: #395643;
+  --color-green-600: #54725f;
+  --color-green-500: #71907c;
+  --color-green-400: #8fae9a;
+  --color-green-300: #accdb8;
+  --color-green-200: #c9ebd6;
+  --color-green-100: #e1f4e8;
+  --color-green-50: #eff9f3;
+
+  /* Brown */
+  --color-brown-950: #120b04;
+  --color-brown-900: #1a1006;
+  --color-brown-800: #251709;
+  --color-brown-700: #33200f;
+  --color-brown-600: #412710;
+  --color-brown-500: #583520;
+  --color-brown-400: #864d28;
+  --color-brown-300: #c26e3b;
+  --color-brown-200: #f59353;
+  --color-brown-100: #f8c7b0;
+  --color-brown-50: #fbe5db;
+
+  /* Base */
+  --color-background: #fffcfb;
+
+  /* Shortcuts: bg-primary, bg-surface, text-accent */
+  --color-primary: var(--color-green-200);
+  --color-surface: var(--color-inkblack-950);
+  --color-accent: var(--color-brown-600);
+
+  /* Radius — sets rounded-sm, rounded-md, rounded-lg, ... */
+  --radius-none: 0px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 24px;
+  --radius-full: 999px;
 }
 
-body {
-  margin: 0;
-  font-family: system-ui, sans-serif;
+/* ==========================================================
+   Plain CSS variables — use them as e.g. p-(--space-md)
+   or bg-(--color-bg-page)
+   ========================================================== */
+:root {
+  /* Spacing */
+  --space-0: 0px;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 20px;
+  --space-2xl: 24px;
+  --space-3xl: 28px;
+  --space-4xl: 40px;
+
+  /* Semantic — light */
+  --color-bg-page: var(--color-background);
+  --color-bg-surface: var(--color-inkblack-50);
+  --color-bg-placeholder: var(--color-inkblack-200);
+  --color-bg-avatar: var(--color-green-200);
+  --color-bg-primary: var(--color-brown-600);
+  --color-bg-primary-subtle: var(--color-brown-50);
+  --color-bg-inverse: var(--color-brown-800);
+  --color-bg-secondary: var(--color-green-200);
+  --color-bg-secondary-subtle: var(--color-green-100);
+  --color-bg-danger: var(--color-brown-100);
+  --color-bg-success: var(--color-green-100);
+  --color-bg-info: var(--color-inkblack-100);
+
+  --color-text-primary: var(--color-brown-800);
+  --color-text-muted: var(--color-brown-500);
+  --color-text-inverse: var(--color-background);
+  --color-text-link: var(--color-green-700);
+  --color-text-danger: var(--color-brown-400);
+  --color-text-success: var(--color-green-700);
+  --color-text-info: ; /* TODO: had no value in Figma */
+
+  --color-border-default: ; /* TODO: missing from Figma */
+  --color-border-strong: ; /* TODO: missing from Figma */
+
+  /* Components — light */
+  --header-bg-page: var(--color-bg-page);
+  --header-border-default: var(--color-border-default);
+  --header-text-primary: var(--color-text-primary);
+  --header-bg-avatar: var(--color-bg-avatar);
+  --header-icon-primary: var(--color-text-primary);
+
+  --tabs-border-default: var(--color-border-default);
+  --tabs-border-strong: var(--color-border-strong);
+  --tab-border-strong: var(--color-border-strong);
+  --tab-text-primary: var(--color-text-primary);
+  --tab-text-muted: var(--color-text-muted);
+
+  --breadcrumb-text-muted: var(--color-text-muted);
+  --back-link-text-muted: var(--color-text-muted);
+
+  --button-bg-primary: var(--color-bg-primary);
+  --button-border-strong: var(--color-border-strong);
+  --button-text-inverse: var(--color-text-inverse);
+  --button-bg-page: var(--color-bg-page);
+  --button-border-default: var(--color-border-default);
 }
+
+/* ==========================================================
+   TODO — open issues
+   ----------------------------------------------------------
+   1. Missing values: --color-text-info, --color-border-default
+      and --color-border-strong had no value in the Figma
+      export. The header, tabs and button variables use the
+      border tokens, so those borders won't show until these
+      are given a colour.
+
+   2. "primary" means two different colours:
+      - bg-primary (Tailwind, @theme)  -> green-200
+      - --color-bg-primary (Figma)     -> brown-600 (buttons)
+      Rename one of them so the word means one thing.
+   ========================================================== */
