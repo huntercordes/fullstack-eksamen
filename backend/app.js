@@ -1,6 +1,6 @@
 import express from "express";
 import cors from "cors";
-import countryRouter from "./country.router.js";
+import countryRouter from "../controllers/country.router.js";
 
 const app = express();
 const port = 3000;
@@ -10,6 +10,6 @@ app.use(express.json());
 
 app.use("/countries", countryRouter);
 
-app.listen(PORT, () => {
-  console.log(`Server kører på http://localhost:${PORT}`);
+app.listen(port, () => {
+  console.log(`Server kører på http://localhost:${port}`);
 });
