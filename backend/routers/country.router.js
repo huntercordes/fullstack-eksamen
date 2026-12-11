@@ -1,6 +1,5 @@
 import { Router } from "express";
-import * as controller from "./controllers/country.controller.js";
-
+import * as controller from "../controllers/country.controller.js";
 const router = Router();
 
 router.get("/", controller.getAllCountries);

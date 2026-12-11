@@ -1,6 +1,6 @@
 import express from "express";
 import cors from "cors";
-import countryRouter from "../controllers/country.router.js";
+import countryRouter from "./routers/country.router.js";
 
 const app = express();
 const port = 3000;
