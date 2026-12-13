@@ -10,8 +10,8 @@ const MOCK_USER = {
 };
 
 const MOCK_LOANS = [
-  { id: 1, albumId: 1, title: "Blue", owner: "Louis", loanDate: "2026-12-04", dueDate: "2027-01-03", extended: false },
-  { id: 2, albumId: 2, title: "Kind of Blue", owner: "Alberte", loanDate: "2026-11-20", dueDate: "2026-12-20", extended: true },
+  { id: 1, albumId: 1, title: "Lemonade", owner: "Louis", loanDate: "2026-12-04", dueDate: "2027-01-03", extended: false },
+  { id: 2, albumId: 2, title: "To pimp a butterfly", owner: "Alberte", loanDate: "2026-11-20", dueDate: "2026-12-20", extended: true },
   { id: 3, albumId: 3, title: "Rumours", owner: "Mads", loanDate: "2026-10-29", dueDate: "2026-11-28", extended: false },
 ];
 
