@@ -1,3 +1,5 @@
+import Button from "./Button";
+
 function formatDate(value) {
   if (!value) return "–";
   return new Date(value)
@@ -5,30 +7,48 @@ function formatDate(value) {
     .replace(/(\p{L})\./u, "$1"); // "28. okt. 2026" → "28. okt 2026"
 }
 
-// Bredden på de fire kolonner. Ændr tallet her for at justere afstanden.
-const COL = "w-[180px] py-3.5 pr-4";
-
-export default function AlbumTable({ albums }) {
+export default function AlbumTable({ albums, currentUserId, onLoan, onReturn }) {
   return (
     <div className="w-full overflow-x-auto">
-      <table className="w-full min-w-[720px] text-left text-[15px]">
+      <table className="w-full min-w-[840px] text-left text-[15px]">
         <thead>
           <tr className="border-b border-(color:--color-border-default) text-(color:--color-text-muted)">
-            <th className={`${COL} font-medium`}>Plade</th>
-            <th className={`${COL} font-medium`}>Kunstner</th>
-            <th /> {/* tom kolonne, der skubber de to sidste til højre */}
-            <th className={`${COL} font-medium`}>Format</th>
-            <th className={`${COL} font-medium`}>Sidst lånt</th>
+            <th className="w-[200px] py-3.5 font-medium">Plade</th>
+            <th className="w-[170px] py-3.5 font-medium">Kunstner</th>
+            <th className="w-[150px] py-3.5 font-medium">Format</th>
+            <th className="w-[170px] py-3.5 font-medium">Sidst lånt</th>
+            <th className="py-3.5">
+              <span className="sr-only">Handling</span>
+            </th>
           </tr>
         </thead>
         <tbody className="text-(color:--color-text-primary)">
           {albums.map((album) => (
             <tr key={album.id} className="border-b border-(color:--color-border-default)">
-              <td className={`${COL} font-medium`}>{album.name}</td>
-              <td className={COL}>{album.artist}</td>
-              <td />
-              <td className={COL}>{album.format}</td>
-              <td className={COL}>{formatDate(album.lastLoaned)}</td>
+              <td className="py-3.5 font-medium">{album.name}</td>
+              <td className="py-3.5">{album.artist}</td>
+              <td className="py-3.5">{album.format}</td>
+              <td className="py-3.5">{formatDate(album.lastLoaned)}</td>
+              <td className="py-2 text-right">
+                {album.loanedBy == null ? (
+                  <Button size="sm" className="w-24" onClick={() => onLoan(album.id)}>
+                    Lån
+                  </Button>
+                ) : album.loanedBy === currentUserId ? (
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    className="w-24"
+                    onClick={() => onReturn(album.id)}
+                  >
+                    Aflever
+                  </Button>
+                ) : (
+                  <Button size="sm" variant="outline" className="w-24" disabled>
+                    Udlånt
+                  </Button>
+                )}
+              </td>
             </tr>
           ))}
         </tbody>
