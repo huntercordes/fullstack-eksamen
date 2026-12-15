@@ -97,10 +97,10 @@
   --color-text-link: var(--color-green-700);
   --color-text-danger: var(--color-brown-400);
   --color-text-success: var(--color-green-700);
-  --color-text-info: ; /* TODO: had no value in Figma */
+  --color-text-info: var(--color-inkblack-700);
 
-  --color-border-default: ; /* TODO: missing from Figma */
-  --color-border-strong: ; /* TODO: missing from Figma */
+  --color-border-default: var(--color-inkblack-200);
+  --color-border-strong: var(--color-brown-600);
 
   /* Components — light */
   --header-bg-page: var(--color-bg-page);
@@ -123,6 +123,13 @@
   --button-text-inverse: var(--color-text-inverse);
   --button-bg-page: var(--color-bg-page);
   --button-border-default: var(--color-border-default);
+
+  @layer base {
+  body {
+    background-color: var(--color-bg-page);
+    color: var(--color-text-primary);
+  }
+}
 }
 
 /* ==========================================================
@@ -132,7 +139,8 @@
       and --color-border-strong had no value in the Figma
       export. The header, tabs and button variables use the
       border tokens, so those borders won't show until these
-      are given a colour.
+      are given a colour. 
+      - i added them, selma
 
    2. "primary" means two different colours:
       - bg-primary (Tailwind, @theme)  -> green-200
