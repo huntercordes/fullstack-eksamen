@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import EmptyState from "../components/EmptyState";
 
-// ---------- Midlertidige testdata – skiftes ud med API-kald, når backend er klar ----------
+// Testdata, skiftes ud med api
 const MOCK_USER = {
   name: "Luna Jensen",
   email: "luna.jensen@mail.dk",
@@ -17,7 +17,7 @@ const MOCK_LOANS = [
 
 const MAX_LOANS = 5;
 
-// ---------- Datoer ----------
+// Datoer 
 const MONTHS = ["jan", "feb", "mar", "apr", "maj", "jun", "jul", "aug", "sep", "okt", "nov", "dec"];
 
 function parseDate(iso) {
@@ -64,13 +64,13 @@ function getInitials(name) {
     .toUpperCase();
 }
 
-// ---------- Knapper (design system: Knap, Primær/Sekundær) ----------
+// Knapper (design system: knap, primær/sekundær)
 const buttonBase =
   "inline-flex items-center justify-center px-(--space-lg) py-(--space-sm) rounded-sm text-sm font-medium transition-colors disabled:cursor-not-allowed";
 const buttonPrimary = `${buttonBase} bg-(--button-bg-primary) text-(--button-text-inverse) hover:bg-brown-700 disabled:bg-inkblack-300`;
 const buttonSecondary = `${buttonBase} border border-inkblack-300 bg-(--button-bg-page) text-(--color-text-primary) hover:bg-(--color-bg-surface) disabled:border-inkblack-200 disabled:text-inkblack-400 disabled:hover:bg-(--button-bg-page)`;
 
-// ---------- Siden ----------
+// Siden
 export default function ProfilePage() {
   const [loans, setLoans] = useState(MOCK_LOANS);
   const [loanToReturn, setLoanToReturn] = useState(null);
@@ -136,7 +136,7 @@ export default function ProfilePage() {
   );
 }
 
-// ---------- Profilkort ----------
+// Profilkort 
 function ProfileCard({ user }) {
   return (
     <aside className="rounded-md bg-(--color-bg-secondary-subtle) p-(--space-2xl)">
@@ -159,7 +159,7 @@ function ProfileCard({ user }) {
   );
 }
 
-// ---------- Statistikkort ----------
+// Statistikkort
 function StatCard({ value, label }) {
   return (
     <div className="inline-flex flex-col min-w-[200px] rounded-md border border-inkblack-200 px-(--space-xl) py-(--space-lg)">
@@ -169,7 +169,7 @@ function StatCard({ value, label }) {
   );
 }
 
-// ---------- Succes-/fejlbesked ----------
+// Succes-/fejlbesked
 function MessageBanner({ message, onClose }) {
   const colors =
     message.type === "success"
@@ -189,7 +189,7 @@ function MessageBanner({ message, onClose }) {
   );
 }
 
-// ---------- Tabel med lån ----------
+// Tabel med lån
 function LoanTable({ loans, onExtend, onReturn }) {
   const th = "pb-(--space-sm) text-left text-xs font-medium text-(--color-text-muted)";
   const td = "py-(--space-md) text-sm text-(--color-text-primary)";
@@ -255,7 +255,7 @@ function LoanTable({ loans, onExtend, onReturn }) {
   );
 }
 
-// ---------- Modal: Aflever pladen? ----------
+// Aflever pladen?
 function ReturnModal({ loan, onCancel, onConfirm }) {
   // Luk modalen med Escape-tasten
   useEffect(() => {
