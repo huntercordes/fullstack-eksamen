@@ -19,3 +19,11 @@ export async function getAlbumById(id) {
   album.copies = await albumRepository.getCopiesByAlbumId(albumId);
   return album;
 }
+
+// GET /albums?search=...&format=...  (both are optional)
+// The frontend sends the format as "Vinyl" or "CD", the database stores "vinyl" and "cd"
+export async function getAlbums(query) {
+  const search = String(query.search ?? "").trim();
+  const format = String(query.format ?? "").toLowerCase();
+  return albumRepository.getAlbums(search, format);
+}

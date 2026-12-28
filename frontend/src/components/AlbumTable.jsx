@@ -1,22 +1,18 @@
+import { Link, useNavigate } from "react-router";
 import Button from "./Button";
 
-function formatDate(value) {
-  if (!value) return "–";
-  return new Date(value)
-    .toLocaleDateString("da-DK", { day: "numeric", month: "short", year: "numeric" })
-    .replace(/(\p{L})\./u, "$1"); // "28. okt. 2026" → "28. okt 2026"
-}
+// The album list on the front page. "Lån" opens the album page, where the loan is confirmed.
+export default function AlbumTable({ albums }) {
+  const navigate = useNavigate();
 
-export default function AlbumTable({ albums, currentUserId, onLoan, onReturn }) {
   return (
     <div className="w-full overflow-x-auto">
       <table className="w-full min-w-[840px] text-left text-[15px]">
         <thead>
           <tr className="border-b border-(color:--color-border-default) text-(color:--color-text-muted)">
-            <th className="w-[200px] py-3.5 font-medium">Plade</th>
-            <th className="w-[170px] py-3.5 font-medium">Kunstner</th>
-            <th className="w-[150px] py-3.5 font-medium">Format</th>
-            <th className="w-[170px] py-3.5 font-medium">Sidst lånt</th>
+            <th className="w-[280px] py-3.5 font-medium">Plade</th>
+            <th className="w-[220px] py-3.5 font-medium">Kunstner</th>
+            <th className="w-[120px] py-3.5 font-medium">Udgivet</th>
             <th className="py-3.5">
               <span className="sr-only">Handling</span>
             </th>
@@ -25,23 +21,17 @@ export default function AlbumTable({ albums, currentUserId, onLoan, onReturn }) 
         <tbody className="text-(color:--color-text-primary)">
           {albums.map((album) => (
             <tr key={album.id} className="border-b border-(color:--color-border-default)">
-              <td className="py-3.5 font-medium">{album.name}</td>
+              <td className="py-3.5 font-medium">
+                <Link to={`/albums/${album.id}`} className="hover:underline">
+                  {album.title}
+                </Link>
+              </td>
               <td className="py-3.5">{album.artist}</td>
-              <td className="py-3.5">{album.format}</td>
-              <td className="py-3.5">{formatDate(album.lastLoaned)}</td>
+              <td className="py-3.5">{album.release_year ?? "–"}</td>
               <td className="py-2 text-right">
-                {album.loanedBy == null ? (
-                  <Button size="sm" className="w-24" onClick={() => onLoan(album.id)}>
+                {album.available ? (
+                  <Button size="sm" className="w-24" onClick={() => navigate(`/albums/${album.id}`)}>
                     Lån
-                  </Button>
-                ) : album.loanedBy === currentUserId ? (
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    className="w-24"
-                    onClick={() => onReturn(album.id)}
-                  >
-                    Aflever
                   </Button>
                 ) : (
                   <Button size="sm" variant="outline" className="w-24" disabled>

@@ -1,69 +1,37 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import SearchField from "../components/SearchField";
 import FilterChip from "../components/FilterChip";
 import EmptyState from "../components/EmptyState";
 import AlbumTable from "../components/AlbumTable";
+import { getAlbums } from "../api/albumApi";
 
-// ===== BACKEND: slå til, når backenden er klar (fjern // foran) =====
-// import { useEffect } from "react";
-// import { getAlbums } from "../api/albumApi";
-// ===== SLUT BACKEND =====
-
-// ===== MOCK: midlertidige data (slet hele blokken, når backenden er koblet på) =====
-const MOCK_ALBUMS = [
-  { id: 1, name: "Rumours", artist: "Fleetwood Mac", format: "Vinyl", lastLoaned: "2026-10-28" },
-  { id: 2, name: "Kind of Blue", artist: "Miles Davis", format: "Vinyl", lastLoaned: "2026-08-25" },
-  { id: 3, name: "OK Computer", artist: "Radiohead", format: "CD", lastLoaned: "2026-10-20" },
-  { id: 4, name: "Discovery", artist: "Daft Punk", format: "CD", lastLoaned: "2026-10-20" },
-  { id: 5, name: "The Wall", artist: "Pink Floyd", format: "DVD", lastLoaned: "2026-06-30" },
-];
-// ===== SLUT MOCK =====
-
-const FORMATS = ["Alle", "Vinyl", "CD", "DVD"];
+// The formats that exist in the database (album_copy.format is 'vinyl' or 'cd')
+const FORMATS = ["Alle", "Vinyl", "CD"];
 
 export default function HomePage() {
   const [query, setQuery] = useState("");
   const [format, setFormat] = useState("Alle");
+  const [results, setResults] = useState(null); // null = not loaded yet
+  const [error, setError] = useState(null);
   const search = query.trim();
 
-  // ===== MOCK: filtrerer lokalt (slet, når backenden er koblet på) =====
-  const term = search.toLowerCase();
-  const results = MOCK_ALBUMS.filter(
-    (album) =>
-      (format === "Alle" || album.format === format) &&
-      (album.name.toLowerCase().includes(term) ||
-        album.artist.toLowerCase().includes(term))
-  );
-  const loading = false;
-  const error = null;
-  // ===== SLUT MOCK =====
-
-  // ===== BACKEND: henter fra serveren (fjern // foran alt herunder) =====
-  // const [results, setResults] = useState([]);
-  // const [loading, setLoading] = useState(true);
-  // const [error, setError] = useState(null);
-  //
-  // useEffect(() => {
-  //   let ignore = false; // et gammelt svar må ikke overskrive et nyt
-  //   setLoading(true);
-  //   getAlbums({ search, format })
-  //     .then((data) => {
-  //       if (!ignore) {
-  //         setResults(data);
-  //         setError(null);
-  //       }
-  //     })
-  //     .catch(() => {
-  //       if (!ignore) setError("Kunne ikke hente plader fra serveren.");
-  //     })
-  //     .finally(() => {
-  //       if (!ignore) setLoading(false);
-  //     });
-  //   return () => {
-  //     ignore = true;
-  //   };
-  // }, [search, format]);
-  // ===== SLUT BACKEND =====
+  // Fetch the albums again whenever the search text or the format filter changes
+  useEffect(() => {
+    let ignore = false; // an old answer must not overwrite a new one
+    getAlbums({ search, format })
+      .then((data) => {
+        if (!ignore) {
+          setResults(data);
+          setError(null);
+        }
+      })
+      .catch(() => {
+        if (!ignore) setError("Kunne ikke hente plader fra serveren.");
+      });
+    return () => {
+      ignore = true;
+    };
+  }, [search, format]);
 
   const emptyText =
     search !== ""
@@ -73,7 +41,7 @@ export default function HomePage() {
   let content;
   if (error) {
     content = <EmptyState title="Noget gik galt" text={error} />;
-  } else if (loading) {
+  } else if (results === null) {
     content = <EmptyState title="Henter plader..." text="Et øjeblik." />;
   } else if (results.length > 0) {
     content = <AlbumTable albums={results} />;

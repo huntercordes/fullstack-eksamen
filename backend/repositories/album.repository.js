@@ -53,3 +53,28 @@ export async function getCopiesByAlbumId(id) {
   );
   return rows;
 }
+
+// All albums for the front page, sorted by title.
+// search: matches the album title or the artist's name ('' = no search)
+// format: only albums that have at least one copy in that format ('' = all formats)
+// available: true when at least one copy has no loan_item row (= is not on loan)
+export async function getAlbums(search, format) {
+  const { rows } = await pool.query(
+    `SELECT album.id, album.title, album.release_year, artist.name AS artist,
+            EXISTS (
+              SELECT 1 FROM album_copy
+              LEFT JOIN loan_item ON loan_item.album_copy_id = album_copy.id
+              WHERE album_copy.album_id = album.id AND loan_item.loan_id IS NULL
+            ) AS available
+     FROM album
+     JOIN artist ON artist.id = album.artist_id
+     WHERE ($1::text = '' OR album.title ILIKE '%' || $1 || '%' OR artist.name ILIKE '%' || $1 || '%')
+       AND ($2::text = '' OR EXISTS (
+             SELECT 1 FROM album_copy
+             WHERE album_copy.album_id = album.id AND album_copy.format = $2
+           ))
+     ORDER BY album.title`,
+    [search, format]
+  );
+  return rows;
+}
