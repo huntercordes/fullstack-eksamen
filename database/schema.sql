@@ -17,10 +17,11 @@ CREATE TABLE genre (
 );
 
 CREATE TABLE borrower (
-  id    serial PRIMARY KEY,
-  name  varchar(100) NOT NULL,
-  email varchar(150) NOT NULL UNIQUE,
-  phone varchar(20)
+  id       serial PRIMARY KEY,
+  username varchar(50) NOT NULL UNIQUE,  -- used to log in
+  name     varchar(100) NOT NULL,
+  email    varchar(150) NOT NULL UNIQUE,
+  phone    varchar(20)
 );
 
 -- 2. Catalogue
@@ -80,10 +81,11 @@ CREATE TABLE loan (
   CHECK (due_date > loan_date)
 );
 
+-- A copy is on loan as long as it has a row here. Returning a record deletes the loan,
+-- and ON DELETE CASCADE then deletes its loan_item rows automatically.
 CREATE TABLE loan_item (
-  loan_id       int REFERENCES loan(id),
+  loan_id       int REFERENCES loan(id) ON DELETE CASCADE,
   album_copy_id int REFERENCES album_copy(id),
-  returned_date date,  -- NULL = still out on loan
   PRIMARY KEY (loan_id, album_copy_id)
 );
 
